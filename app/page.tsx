@@ -1035,12 +1035,8 @@ export default async function Home() {
           <span>
             <i /> Open to work
           </span>
-          <p>Full-time roles · Remote or hybrid · Available to interview</p>
-          <div>
-            <b>Remote</b>
-            <b>Hybrid</b>
-            <b>Open to relocate</b>
-          </div>
+          <p>Full-time remote roles &amp; freelance projects</p>
+          <ArrowUpRight aria-hidden="true" />
         </div>
         <div className="experience-list">
           <article
@@ -1165,7 +1161,7 @@ export default async function Home() {
       <section className="journey section" id="education">
         <p className="section-label">07 / Education</p>
         <div className="timeline">
-          <article>
+          <article data-step="01">
             <span>2015 — 2020</span>
             <GraduationCap />
             <div>
@@ -1179,7 +1175,7 @@ export default async function Home() {
             <ArrowDown />
             <ArrowDown />
           </div>
-          <article>
+          <article data-step="02">
             <span>2020 — 2022</span>
             <GraduationCap />
             <div>
@@ -1193,7 +1189,7 @@ export default async function Home() {
             <ArrowDown />
             <ArrowDown />
           </div>
-          <article>
+          <article data-step="03">
             <span>2022 — 2026</span>
             <GraduationCap />
             <div>
@@ -1207,7 +1203,7 @@ export default async function Home() {
             <ArrowDown />
             <ArrowDown />
           </div>
-          <article>
+          <article data-step="04">
             <span>2025 — 2026</span>
             <Award />
             <div>
@@ -1246,7 +1242,7 @@ export default async function Home() {
             <ArrowDown />
             <ArrowDown />
           </div>
-          <article>
+          <article data-step="05">
             <span>Achievement</span>
             <BriefcaseBusiness />
             <div>
