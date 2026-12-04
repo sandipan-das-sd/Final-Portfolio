@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
@@ -44,6 +45,23 @@ import {
   PlugZap,
   BarChart3,
 } from "lucide-react";
+import { FaAws, FaCss3Alt, FaHtml5, FaJava } from "react-icons/fa";
+import {
+  SiDocker,
+  SiExpress,
+  SiGit,
+  SiJavascript,
+  SiMongodb,
+  SiMysql,
+  SiNginx,
+  SiNodedotjs,
+  SiPm2,
+  SiPostgresql,
+  SiReact,
+  SiRedux,
+  SiSap,
+  SiSpringboot,
+} from "react-icons/si";
 
 const services = [
   {
@@ -203,6 +221,27 @@ const stack = [
   ["Data", "MongoDB, PostgreSQL, MySQL"],
   ["Cloud & tools", "AWS, Docker, Git, PM2, Nginx"],
   ["Enterprise", "SAP ABAP, Open SQL, Data Dictionary"],
+];
+
+const techIcons = [
+  { name: "Java", Icon: FaJava, color: "#007396" },
+  { name: "JavaScript", Icon: SiJavascript, color: "#f0db4f" },
+  { name: "HTML5", Icon: FaHtml5, color: "#e34f26" },
+  { name: "CSS3", Icon: FaCss3Alt, color: "#1572b6" },
+  { name: "React", Icon: SiReact, color: "#61dafb" },
+  { name: "Redux", Icon: SiRedux, color: "#764abc" },
+  { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
+  { name: "Express", Icon: SiExpress, color: "#4a4a4a" },
+  { name: "Spring Boot", Icon: SiSpringboot, color: "#6db33f" },
+  { name: "MongoDB", Icon: SiMongodb, color: "#47a248" },
+  { name: "PostgreSQL", Icon: SiPostgresql, color: "#4169e1" },
+  { name: "MySQL", Icon: SiMysql, color: "#4479a1" },
+  { name: "AWS", Icon: FaAws, color: "#ff9900" },
+  { name: "Docker", Icon: SiDocker, color: "#2496ed" },
+  { name: "Git", Icon: SiGit, color: "#f05032" },
+  { name: "PM2", Icon: SiPm2, color: "#2b037a" },
+  { name: "Nginx", Icon: SiNginx, color: "#009639" },
+  { name: "SAP ABAP", Icon: SiSap, color: "#0faaff" },
 ];
 
 const sapProjects = [
@@ -664,6 +703,17 @@ export default async function Home() {
             </div>
           ))}
         </div>
+        <div className="skill-icons" aria-label="Technologies I work with">
+          {techIcons.map(({ name, Icon, color }, index) => (
+            <div
+              key={name}
+              style={{ "--delay": `${(index % 6) * 0.25}s` } as CSSProperties}
+            >
+              <Icon style={{ color }} />
+              <span>{name}</span>
+            </div>
+          ))}
+        </div>
         <div className="tech-marquee">
           <div>
             {[
@@ -918,6 +968,20 @@ export default async function Home() {
       </section>
 
       <section className="experience-section section" id="experience">
+        <div className="experience-availability">
+          <span>
+            <i /> Open to work
+          </span>
+          <p>
+            Full-time roles · Remote or hybrid · Available to interview and
+            join
+          </p>
+          <div>
+            <b>Remote</b>
+            <b>Hybrid</b>
+            <b>Relocate</b>
+          </div>
+        </div>
         <div className="experience-heading">
           <p className="section-label">06 / Experience</p>
           <h2>
@@ -929,53 +993,21 @@ export default async function Home() {
             Professional and independent delivery experience built around
             practical products, clear communication and reliable execution.
           </p>
+          <div className="experience-stats">
+            <div className="experience-stat">
+              <b>2.5+</b>
+              <span>Years of experience</span>
+              <small>
+                Built through freelance projects and an internship — not
+                full-time employment yet
+              </small>
+            </div>
+          </div>
+          <span className="experience-arrow" aria-hidden="true">
+            <ArrowDown />
+          </span>
         </div>
         <div className="experience-list">
-          <article className="experience-card experience-card-current">
-            <div className="experience-card-top">
-              <span className="experience-date">Available now</span>
-              <span className="experience-status">
-                <i /> Open to work
-              </span>
-            </div>
-            <div className="experience-title">
-              <span className="experience-icon">
-                <BriefcaseBusiness />
-              </span>
-              <div>
-                <p>Kolkata, India · Remote or hybrid</p>
-                <h3>Full Stack &amp; Backend Developer</h3>
-              </div>
-            </div>
-            <div className="experience-platforms" aria-label="Work preferences">
-              <span>Full-time roles</span>
-              <span>Remote</span>
-              <span>Hybrid</span>
-              <span>Open to relocate</span>
-            </div>
-            <div className="experience-body">
-              <p>
-                Open to full-time opportunities where I can build dependable
-                products across frontend, backend, APIs, databases and cloud
-                deployment while growing with a collaborative engineering team.
-              </p>
-              <div className="experience-points">
-                <span>
-                  <Check /> Full-stack and backend engineering roles
-                </span>
-                <span>
-                  <Check /> Remote and hybrid opportunities
-                </span>
-                <span>
-                  <Check /> Product teams and client-facing development
-                </span>
-                <span>
-                  <Check /> Available to interview and join
-                </span>
-              </div>
-            </div>
-          </article>
-
           <article className="experience-card">
             <div className="experience-card-top">
               <span className="experience-date">Jan 2026 — Jun 2026</span>
@@ -1081,12 +1113,12 @@ export default async function Home() {
         <p className="section-label">07 / Education</p>
         <div className="timeline">
           <article>
-            <span>2022 — 2026</span>
+            <span>2015 — 2020</span>
             <GraduationCap />
             <div>
-              <h3>B.Tech in Computer Science</h3>
-              <p>Future Institute of Engineering and Management · MAKAUT</p>
-              <b>CGPA 7.39 / 10</b>
+              <h3>Secondary Education</h3>
+              <p>Shyamnagar Kanti Chandra High School · WBBSE</p>
+              <b>89.5%</b>
             </div>
           </article>
           <article>
@@ -1099,12 +1131,12 @@ export default async function Home() {
             </div>
           </article>
           <article>
-            <span>2015 — 2020</span>
+            <span>2022 — 2026</span>
             <GraduationCap />
             <div>
-              <h3>Secondary Education</h3>
-              <p>Shyamnagar Kanti Chandra High School · WBBSE</p>
-              <b>89.5%</b>
+              <h3>B.Tech in Computer Science</h3>
+              <p>Future Institute of Engineering and Management · MAKAUT</p>
+              <b>CGPA 7.39 / 10</b>
             </div>
           </article>
           <article>

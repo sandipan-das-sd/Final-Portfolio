@@ -881,6 +881,59 @@ h1 em {
 .stack-list svg {
   color: var(--muted);
 }
+.skill-icons {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.9rem;
+  margin-top: 2.2rem;
+}
+.skill-icons > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  animation: skillIconFloat 3.6s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.skill-icons > div:hover {
+  transform: translateY(-6px) scale(1.06);
+  border-color: var(--acid);
+  box-shadow: 0 16px 32px rgba(9, 20, 14, 0.12);
+  animation-play-state: paused;
+}
+.skill-icons svg {
+  width: 28px;
+  height: 28px;
+}
+.skill-icons span {
+  font-size: 0.66rem;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+@keyframes skillIconFloat {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@media (max-width: 560px) {
+  .skill-icons {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+  .skill-icons svg {
+    width: 24px;
+    height: 24px;
+  }
+}
 .sap {
   background: #142119;
   color: #fff;
@@ -1020,6 +1073,43 @@ h1 em {
 .timeline b {
   font-size: 0.76rem;
 }
+.timeline article {
+  position: relative;
+}
+.timeline article:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  left: 150px;
+  bottom: -15px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--acid);
+  color: var(--ink);
+  font-size: 0.85rem;
+  z-index: 2;
+  animation-duration: 2.4s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.timeline article:nth-child(odd):not(:last-child)::after {
+  animation-name: timelineArrowFloatLeft;
+}
+.timeline article:nth-child(even):not(:last-child)::after {
+  animation-name: timelineArrowFloatRight;
+}
+@keyframes timelineArrowFloatLeft {
+  50% {
+    transform: translate(-8px, 6px);
+  }
+}
+@keyframes timelineArrowFloatRight {
+  50% {
+    transform: translate(8px, 6px);
+  }
+}
 .experience-section {
   display: grid;
   grid-template-columns: minmax(220px, 0.72fr) minmax(0, 2fr);
@@ -1035,6 +1125,55 @@ h1 em {
   color: var(--muted);
   line-height: 1.6;
   max-width: 330px;
+}
+.experience-stats {
+  margin-top: 2.2rem;
+}
+.experience-stat {
+  display: inline-grid;
+  gap: 0.3rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+.experience-stat b {
+  font: 600 2.4rem "Manrope";
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.experience-stat > span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.experience-stat small {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  max-width: 260px;
+}
+.experience-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-top: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  animation: experienceArrowFloat 2.2s ease-in-out infinite;
+}
+.experience-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+@keyframes experienceArrowFloat {
+  50% {
+    transform: translateY(8px);
+  }
 }
 .experience-list {
   display: grid;
@@ -1195,27 +1334,28 @@ h1 em {
   stroke-width: 3;
 }
 .experience-availability {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 1.2rem;
-  margin-top: 2rem;
-  padding: 1rem 1.1rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding: 1rem 1.3rem;
   border-radius: 15px;
   background: rgba(190, 255, 29, 0.1);
-  border: 1px solid rgba(190, 255, 29, 0.24);
+  border: 1px solid rgba(190, 255, 29, 0.3);
 }
 .experience-availability > span {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  color: var(--acid);
+  color: var(--ink);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
 }
 .experience-availability p {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--muted);
   font-size: 0.76rem;
   margin: 0;
 }
@@ -1448,6 +1588,9 @@ footer > div {
   .timeline article {
     grid-template-columns: 80px 38px 1fr;
     gap: 0.7rem;
+  }
+  .timeline article:not(:last-child)::after {
+    left: 96px;
   }
   .timeline article > svg {
     width: 34px;
