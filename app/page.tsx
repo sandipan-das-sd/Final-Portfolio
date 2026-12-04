@@ -704,12 +704,9 @@ export default async function Home() {
           ))}
         </div>
         <div className="skill-icons" aria-label="Technologies I work with">
-          {techIcons.map(({ name, Icon, color }, index) => (
-            <div
-              key={name}
-              style={{ "--delay": `${(index % 6) * 0.25}s` } as CSSProperties}
-            >
-              <Icon style={{ color }} />
+          {techIcons.map(({ name, Icon, color }) => (
+            <div key={name} style={{ "--brand": color } as CSSProperties}>
+              <Icon />
               <span>{name}</span>
             </div>
           ))}
@@ -968,44 +965,37 @@ export default async function Home() {
       </section>
 
       <section className="experience-section section" id="experience">
+        <div className="experience-heading">
+          <p className="section-label">06 / Experience</p>
+          <div className="experience-intro">
+            <div>
+              <h2>
+                Real projects.
+                <br />
+                Real ownership.
+              </h2>
+              <p>
+                Professional and independent delivery experience built around
+                practical products, clear communication and reliable execution.
+              </p>
+            </div>
+            <div className="experience-stat">
+              <b>2.5+</b>
+              <span>Years building software</span>
+              <small>Freelance projects + internship experience</small>
+            </div>
+          </div>
+        </div>
         <div className="experience-availability">
           <span>
             <i /> Open to work
           </span>
-          <p>
-            Full-time roles · Remote or hybrid · Available to interview and
-            join
-          </p>
+          <p>Full-time roles · Remote or hybrid · Available to interview</p>
           <div>
             <b>Remote</b>
             <b>Hybrid</b>
-            <b>Relocate</b>
+            <b>Open to relocate</b>
           </div>
-        </div>
-        <div className="experience-heading">
-          <p className="section-label">06 / Experience</p>
-          <h2>
-            Real projects.
-            <br />
-            Real ownership.
-          </h2>
-          <p>
-            Professional and independent delivery experience built around
-            practical products, clear communication and reliable execution.
-          </p>
-          <div className="experience-stats">
-            <div className="experience-stat">
-              <b>2.5+</b>
-              <span>Years of experience</span>
-              <small>
-                Built through freelance projects and an internship — not
-                full-time employment yet
-              </small>
-            </div>
-          </div>
-          <span className="experience-arrow" aria-hidden="true">
-            <ArrowDown />
-          </span>
         </div>
         <div className="experience-list">
           <article className="experience-card">
