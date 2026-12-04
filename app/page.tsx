@@ -244,6 +244,39 @@ const techIcons = [
   { name: "SAP ABAP", Icon: SiSap, color: "#0faaff" },
 ];
 
+const skillGroups = [
+  {
+    name: "Frontend",
+    number: "01",
+    skills: ["HTML5", "CSS3", "JavaScript", "React", "Redux"],
+  },
+  {
+    name: "Backend",
+    number: "02",
+    skills: ["Node.js", "Express", "Java", "Spring Boot"],
+  },
+  {
+    name: "Databases",
+    number: "03",
+    skills: ["MongoDB", "PostgreSQL", "MySQL"],
+  },
+  {
+    name: "Deployment",
+    number: "04",
+    skills: ["AWS", "Docker", "Nginx", "PM2", "Git"],
+  },
+  {
+    name: "Enterprise",
+    number: "05",
+    skills: ["SAP ABAP"],
+  },
+].map((group) => ({
+  ...group,
+  skills: group.skills.map((name) =>
+    techIcons.find((item) => item.name === name)!,
+  ),
+}));
+
 const sapProjects = [
   [
     "Student Management",
@@ -693,22 +726,31 @@ export default async function Home() {
             data and deployment.
           </p>
         </div>
-        <div className="stack-list">
-          {stack.map(([name, list], index) => (
-            <div key={name}>
-              <span>0{index + 1}</span>
-              <b>{name}</b>
-              <p>{list}</p>
-              <ArrowUpRight size={18} />
-            </div>
-          ))}
-        </div>
-        <div className="skill-icons" aria-label="Technologies I work with">
-          {techIcons.map(({ name, Icon, color }) => (
-            <div key={name} style={{ "--brand": color } as CSSProperties}>
-              <Icon />
-              <span>{name}</span>
-            </div>
+        <div className="skill-groups" aria-label="Technologies by discipline">
+          {skillGroups.map((group, groupIndex) => (
+            <article
+              className="skill-group"
+              key={group.name}
+              style={{ "--group-index": groupIndex } as CSSProperties}
+            >
+              <header>
+                <span>{group.number}</span>
+                <h3>{group.name}</h3>
+                <ArrowUpRight aria-hidden="true" />
+              </header>
+              <div>
+                {group.skills.map(({ name, Icon, color }) => (
+                  <span
+                    className="skill-chip"
+                    key={name}
+                    style={{ "--brand": color } as CSSProperties}
+                  >
+                    <Icon aria-hidden="true" />
+                    {name}
+                  </span>
+                ))}
+              </div>
+            </article>
           ))}
         </div>
         <div className="tech-marquee">
@@ -982,7 +1024,10 @@ export default async function Home() {
             <div className="experience-stat">
               <b>2.5+</b>
               <span>Years building software</span>
-              <small>Freelance projects + internship experience</small>
+              <small>
+                Freelance projects and internship experience — not full-time
+                employment
+              </small>
             </div>
           </div>
         </div>
@@ -998,7 +1043,10 @@ export default async function Home() {
           </div>
         </div>
         <div className="experience-list">
-          <article className="experience-card">
+          <article
+            className="experience-card experience-card-current"
+            data-role="01"
+          >
             <div className="experience-card-top">
               <span className="experience-date">Jan 2026 — Jun 2026</span>
               <span className="experience-status">
@@ -1051,7 +1099,22 @@ export default async function Home() {
             </div>
           </article>
 
-          <article className="experience-card">
+          <div className="experience-flow-arrow" aria-hidden="true">
+            <span>
+              <ArrowUpRight />
+            </span>
+            <span>
+              <ArrowUpRight />
+            </span>
+            <span>
+              <ArrowUpRight />
+            </span>
+          </div>
+
+          <article
+            className="experience-card experience-card-freelance"
+            data-role="02"
+          >
             <div className="experience-card-top">
               <span className="experience-date">Jan 2024 — Jul 2026</span>
               <span className="experience-status">
@@ -1111,6 +1174,11 @@ export default async function Home() {
               <b>89.5%</b>
             </div>
           </article>
+          <div className="education-connector" aria-hidden="true">
+            <ArrowDown />
+            <ArrowDown />
+            <ArrowDown />
+          </div>
           <article>
             <span>2020 — 2022</span>
             <GraduationCap />
@@ -1120,6 +1188,11 @@ export default async function Home() {
               <b>83.6%</b>
             </div>
           </article>
+          <div className="education-connector" aria-hidden="true">
+            <ArrowDown />
+            <ArrowDown />
+            <ArrowDown />
+          </div>
           <article>
             <span>2022 — 2026</span>
             <GraduationCap />
@@ -1129,6 +1202,11 @@ export default async function Home() {
               <b>CGPA 7.39 / 10</b>
             </div>
           </article>
+          <div className="education-connector" aria-hidden="true">
+            <ArrowDown />
+            <ArrowDown />
+            <ArrowDown />
+          </div>
           <article>
             <span>2025 — 2026</span>
             <Award />
@@ -1163,6 +1241,11 @@ export default async function Home() {
               </div>
             </div>
           </article>
+          <div className="education-connector" aria-hidden="true">
+            <ArrowDown />
+            <ArrowDown />
+            <ArrowDown />
+          </div>
           <article>
             <span>Achievement</span>
             <BriefcaseBusiness />
