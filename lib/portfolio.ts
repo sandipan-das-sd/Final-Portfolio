@@ -38,8 +38,10 @@ export const defaultStudyNotes: StudyNote[] = [
     title: "Advanced JavaScript Interview Guide",
     slug: "advanced-javascript-interview-guide",
     category: "JavaScript",
-    description: "A practical 2026 interview guide with concept notes, frequently asked questions, coding problems and output puzzles for confident JavaScript preparation.",
-    pdfUrl: "https://2o3mjnuymwzjdt9b.public.blob.vercel-storage.com/sandipan-portfolio/study-note/advanced-javascript-interview-guide.pdf",
+    description:
+      "A practical 2026 interview guide with concept notes, frequently asked questions, coding problems and output puzzles for confident JavaScript preparation.",
+    pdfUrl:
+      "https://2o3mjnuymwzjdt9b.public.blob.vercel-storage.com/sandipan-portfolio/study-note/advanced-javascript-interview-guide.pdf",
     pages: 20,
     level: "Interview prep",
     accent: "#c9ff36",
@@ -53,8 +55,10 @@ export const defaultStudyNotes: StudyNote[] = [
     title: "Advanced SQL Queries Interview Guide",
     slug: "advanced-sql-queries-interview-guide",
     category: "SQL",
-    description: "A focused SQL interview guide covering core concepts, real query problems and frequently asked questions with tested examples.",
-    pdfUrl: "https://2o3mjnuymwzjdt9b.public.blob.vercel-storage.com/sandipan-portfolio/study-note/advanced-sql-queries-interview-guide.pdf",
+    description:
+      "A focused SQL interview guide covering core concepts, real query problems and frequently asked questions with tested examples.",
+    pdfUrl:
+      "https://2o3mjnuymwzjdt9b.public.blob.vercel-storage.com/sandipan-portfolio/study-note/advanced-sql-queries-interview-guide.pdf",
     pages: 26,
     level: "Interview prep",
     accent: "#7dd3fc",
@@ -147,11 +151,19 @@ export const defaultProjects: PortfolioProject[] = [
     "/work/learning-platform.png",
   ],
   [
+    "RijPlanner",
+    "Driving school SaaS · In development",
+    ["Next.js", "SaaS", "Scheduling", "Payments", "Mobile Apps"],
+    "A driving-school operations platform for lesson planning, student management, instructors, reminders, invoicing and online payments, with dedicated student and driver/instructor app experiences in development.",
+    "https://rijapp.vercel.app/",
+    "/work/rijplanner.jpg",
+  ],
+  [
     "Infinite Laundry",
-    "Service booking",
-    ["Web", "Booking", "Responsive UI"],
-    "A premium laundry service experience with a clear marketing journey and frictionless service booking.",
-    "",
+    "Commercial services website",
+    ["Web", "Hospitality", "Healthcare", "Lead Generation"],
+    "A polished commercial laundry website presenting linen services, industry coverage, sustainability commitments and a clear quote journey for hospitality and healthcare clients.",
+    "https://infinitelaundrysolutions.com.au/",
     "/work/infinite-laundry.png",
   ],
   [
@@ -222,21 +234,58 @@ export const defaultProjects: PortfolioProject[] = [
   published: true,
 }));
 
-const featureClassifier = (projects: PortfolioProject[]) => {
-  const classifier = defaultProjects.find(
-    (project) => project.title === "AI Text Classifier",
-  )!;
-  return [
-    classifier,
-    ...projects.filter(
-      (project) =>
-        project.title !== "AI Text Classifier" &&
-        !project.href.includes(
-          "ai-assisted-text-classification-api.vercel.app",
-        ) &&
-        !project.href.includes("/projects/ai-text-classifier"),
+const projectKey = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+const featuredProjectOrder = [
+  "Pulpit Fill",
+  "Gyanoda",
+  "MelBuddy",
+  "RijPlanner",
+  "Infinite Laundry",
+  "Relic Atlas",
+];
+
+const prepareProjects = (projects: PortfolioProject[]) => {
+  const required = defaultProjects.filter((project) =>
+    featuredProjectOrder.some(
+      (title) => projectKey(title) === projectKey(project.title),
     ),
-  ];
+  );
+  const merged = [...projects];
+
+  for (const canonical of required) {
+    const index = merged.findIndex(
+      (project) => projectKey(project.title) === projectKey(canonical.title),
+    );
+    if (index === -1) merged.push(canonical);
+    else
+      merged[index] = {
+        ...canonical,
+        ...merged[index],
+        href: merged[index].href || canonical.href,
+        image: merged[index].image || canonical.image,
+      };
+  }
+
+  const rank = (project: PortfolioProject) => {
+    const index = featuredProjectOrder.findIndex(
+      (title) => projectKey(title) === projectKey(project.title),
+    );
+    return index === -1
+      ? featuredProjectOrder.length + project.position
+      : index;
+  };
+
+  return merged
+    .filter(
+      (project, index) =>
+        merged.findIndex(
+          (candidate) =>
+            projectKey(candidate.title) === projectKey(project.title),
+        ) === index,
+    )
+    .sort((a, b) => rank(a) - rank(b));
 };
 
 const connection = () => process.env.DATABASE_URL || process.env.POSTGRES_URL;
@@ -254,7 +303,8 @@ function ensureTables(sql: NonNullable<ReturnType<typeof client>>) {
       await sql`CREATE TABLE IF NOT EXISTS portfolio_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
       await sql`CREATE TABLE IF NOT EXISTS portfolio_messages (id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, subject TEXT NOT NULL DEFAULT '', message TEXT NOT NULL, received_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
       await sql`CREATE TABLE IF NOT EXISTS portfolio_study_notes (id SERIAL PRIMARY KEY, title TEXT NOT NULL, slug TEXT NOT NULL UNIQUE, category TEXT NOT NULL, description TEXT NOT NULL, pdf_url TEXT NOT NULL, pages INTEGER NOT NULL DEFAULT 0, level TEXT NOT NULL DEFAULT 'All levels', accent TEXT NOT NULL DEFAULT '#c9ff36', instagram_url TEXT NOT NULL DEFAULT '', position INTEGER NOT NULL DEFAULT 0, published BOOLEAN NOT NULL DEFAULT true, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
-      const noteCount = await sql`SELECT COUNT(*)::int AS count FROM portfolio_study_notes`;
+      const noteCount =
+        await sql`SELECT COUNT(*)::int AS count FROM portfolio_study_notes`;
       if (Number(noteCount[0].count) === 0)
         for (const note of defaultStudyNotes)
           await sql`INSERT INTO portfolio_study_notes (title,slug,category,description,pdf_url,pages,level,accent,instagram_url,position,published) VALUES (${note.title},${note.slug},${note.category},${note.description},${note.pdfUrl},${note.pages},${note.level},${note.accent},${note.instagramUrl},${note.position},${note.published})`;
@@ -285,7 +335,7 @@ const mapProject = (r: Record<string, unknown>): PortfolioProject => ({
 export async function listProjects(includeDrafts = false) {
   try {
     const sql = client();
-    if (!sql) return featureClassifier(defaultProjects);
+    if (!sql) return prepareProjects(defaultProjects);
     await ensureTables(sql);
     const rows = includeDrafts
       ? await sql`SELECT * FROM portfolio_projects ORDER BY position,id`
@@ -302,13 +352,13 @@ export async function listProjects(includeDrafts = false) {
       )
     )
       projects = [aaranya, ...projects];
-    return featureClassifier(projects);
+    return prepareProjects(projects);
   } catch (error) {
     console.error(
       "Portfolio database unavailable; using built-in projects.",
       error,
     );
-    return featureClassifier(defaultProjects);
+    return prepareProjects(defaultProjects);
   }
 }
 export async function createProject(p: ProjectInput) {
@@ -448,7 +498,8 @@ export async function createStudyNote(note: StudyNoteInput) {
   const sql = client();
   if (!sql) throw new Error("Database is not configured.");
   await ensureTables(sql);
-  const rows = await sql`INSERT INTO portfolio_study_notes (title,slug,category,description,pdf_url,pages,level,accent,instagram_url,position,published) VALUES (${note.title},${note.slug},${note.category},${note.description},${note.pdfUrl},${note.pages},${note.level},${note.accent},${note.instagramUrl},${note.position},${note.published}) RETURNING *`;
+  const rows =
+    await sql`INSERT INTO portfolio_study_notes (title,slug,category,description,pdf_url,pages,level,accent,instagram_url,position,published) VALUES (${note.title},${note.slug},${note.category},${note.description},${note.pdfUrl},${note.pages},${note.level},${note.accent},${note.instagramUrl},${note.position},${note.published}) RETURNING *`;
   return mapStudyNote(rows[0]);
 }
 
@@ -456,7 +507,8 @@ export async function updateStudyNote(id: number, note: StudyNoteInput) {
   const sql = client();
   if (!sql) throw new Error("Database is not configured.");
   await ensureTables(sql);
-  const rows = await sql`UPDATE portfolio_study_notes SET title=${note.title},slug=${note.slug},category=${note.category},description=${note.description},pdf_url=${note.pdfUrl},pages=${note.pages},level=${note.level},accent=${note.accent},instagram_url=${note.instagramUrl},position=${note.position},published=${note.published},updated_at=now() WHERE id=${id} RETURNING *`;
+  const rows =
+    await sql`UPDATE portfolio_study_notes SET title=${note.title},slug=${note.slug},category=${note.category},description=${note.description},pdf_url=${note.pdfUrl},pages=${note.pages},level=${note.level},accent=${note.accent},instagram_url=${note.instagramUrl},position=${note.position},published=${note.published},updated_at=now() WHERE id=${id} RETURNING *`;
   return rows[0] ? mapStudyNote(rows[0]) : null;
 }
 
@@ -464,6 +516,7 @@ export async function deleteStudyNote(id: number) {
   const sql = client();
   if (!sql) throw new Error("Database is not configured.");
   await ensureTables(sql);
-  const rows = await sql`DELETE FROM portfolio_study_notes WHERE id=${id} RETURNING id`;
+  const rows =
+    await sql`DELETE FROM portfolio_study_notes WHERE id=${id} RETURNING id`;
   return rows.length > 0;
 }
