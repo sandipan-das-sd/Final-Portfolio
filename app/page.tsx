@@ -1257,6 +1257,165 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="why-me section" id="why-me">
+        <div className="proof-strip" aria-label="Professional highlights">
+          <div>
+            <b>2.5+</b>
+            <span>
+              Years building through freelance projects and internship
+            </span>
+          </div>
+          <div>
+            <b>3 layers</b>
+            <span>Web, mobile and backend delivery capability</span>
+          </div>
+          <div>
+            <b>End to end</b>
+            <span>From product idea through production deployment</span>
+          </div>
+          <div>
+            <b>Remote</b>
+            <span>Clear collaboration with clients and development teams</span>
+          </div>
+        </div>
+
+        <div className="why-heading">
+          <p className="section-label">08 / Why work with me</p>
+          <h2>
+            More than code.
+            <br />A dependable product partner.
+          </h2>
+          <p>
+            I combine full-stack development, deployment knowledge and business
+            understanding to build software that is practical, maintainable and
+            ready for real users.
+          </p>
+        </div>
+
+        <div className="why-grid">
+          {[
+            {
+              icon: Layers3,
+              title: "End-to-end ownership",
+              text: "From requirements and architecture to development, testing and deployment, I can support the complete product lifecycle.",
+            },
+            {
+              icon: BrainCircuit,
+              title: "Business-first thinking",
+              text: "I focus on the problem behind a feature so each decision improves usability, efficiency or a meaningful business outcome.",
+            },
+            {
+              icon: MessageSquare,
+              title: "Clear communication",
+              text: "Straightforward updates, realistic timelines and early visibility into progress without unnecessary technical complexity.",
+            },
+            {
+              icon: Gauge,
+              title: "Built for the real world",
+              text: "Security, performance, responsiveness, error handling and maintainability are considered from the beginning.",
+            },
+            {
+              icon: Workflow,
+              title: "Flexible collaboration",
+              text: "Available for full-time remote opportunities, freelance projects and clearly scoped development engagements.",
+            },
+          ].map(({ icon: Icon, title, text }, index) => (
+            <article
+              key={title}
+              style={{ "--why-index": index } as CSSProperties}
+            >
+              <span>
+                <Icon />
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+              <small>0{index + 1}</small>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="engagement section" id="engagement">
+        <div className="engagement-heading">
+          <div>
+            <p className="section-label">09 / Ways we can work together</p>
+            <h2>Choose the right engagement for your goal.</h2>
+          </div>
+          <p>
+            Whether you need a complete product, support for an existing team or
+            help automating a business process, we can define a practical way to
+            work together.
+          </p>
+        </div>
+
+        <div className="engagement-grid">
+          {[
+            {
+              icon: BriefcaseBusiness,
+              title: "Full-time remote role",
+              text: "Join a product or engineering team and contribute across backend development, APIs, databases, deployment and frontend integration.",
+              best: "Companies looking for a committed full-stack or backend developer.",
+            },
+            {
+              icon: Package,
+              title: "Freelance project",
+              text: "Build a website, web application, mobile product, API or internal business system from requirements to deployment.",
+              best: "Startups, businesses and founders with a defined product idea.",
+            },
+            {
+              icon: PlugZap,
+              title: "Feature development",
+              text: "Add a new module, integration, dashboard, payment workflow or automation to an existing application.",
+              best: "Teams that need focused development support.",
+            },
+            {
+              icon: ServerCog,
+              title: "Maintenance & improvement",
+              text: "Fix bugs, improve performance, modernise existing code or support a reliable production deployment.",
+              best: "Existing products that need dependable technical attention.",
+            },
+          ].map(({ icon: Icon, title, text, best }) => (
+            <article key={title}>
+              <span className="engagement-icon">
+                <Icon />
+              </span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <div>
+                <b>Best for</b>
+                <span>{best}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="expectations">
+          <div>
+            <p className="eyebrow">
+              <i /> What you can expect
+            </p>
+            <h3>A clear process with visible progress.</h3>
+          </div>
+          <div className="expectations-list">
+            {[
+              "Requirement discussion before development begins",
+              "Clear scope, priorities and realistic milestones",
+              "Responsive interfaces across desktop and mobile",
+              "Secure APIs and structured database design",
+              "Regular progress updates and working demonstrations",
+              "Deployment support and practical documentation",
+              "Post-launch fixes and improvement planning",
+            ].map((item) => (
+              <span key={item}>
+                <Check /> {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="resume section" id="resume">
         <div className="resume-head">
           <div>
