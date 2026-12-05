@@ -120,11 +120,21 @@ export const defaultProjects: PortfolioProject[] = [
   ],
   [
     "EMA Alert System",
-    "Real-time trading alerts",
-    ["EMA 20", "Market Data", "Automation", "Signal Detection"],
-    "An automated monitoring system that identifies EMA 20 breakouts, generates timely trade alerts and reduces false signals.",
+    "Algorithmic trading MCP · Paper trading",
+    [
+      "Node.js",
+      "MCP",
+      "Zerodha Kite",
+      "Sharekhan API",
+      "EMA 50",
+      "VWAP",
+      "MongoDB",
+      "Sarvam AI",
+      "Paper Trading",
+    ],
+    "A safety-first trading monitor with MCP and REST controls, dynamic instrument watchlists, EMA-50/VWAP signal evaluation, paper execution, broker integrations and automated voice alerts.",
     "",
-    "/generated/ema-alert-dashboard.png",
+    "/work/ema-alert-mcp.png",
   ],
   [
     "Relic Atlas",
@@ -181,6 +191,24 @@ export const defaultProjects: PortfolioProject[] = [
     "An enterprise SAP practice covering integration, development and specialist technical services.",
     "https://sap.gyanoda.com",
     "/work/sap-freelance-hub-mii.png",
+  ],
+  [
+    "SAP CPI MCP Suite",
+    "Enterprise integration AI tooling",
+    [
+      "SAP CPI",
+      "SAP BTP",
+      "MCP",
+      "Node.js",
+      "OAuth2",
+      "OData API",
+      "ChatGPT",
+      "Claude Code",
+      "Nginx",
+    ],
+    "A pair of SAP Cloud Integration MCP services that let AI agents inspect failed message logs and generate, upload, deploy, test and safely update complete iFlows from natural-language specifications.",
+    "https://github.com/sandipan-das-sd/SAP-CPI-MCP",
+    "/work/sap-cpi-mcp.jpg",
   ],
   [
     "BillBnk",
@@ -244,6 +272,8 @@ const featuredProjectOrder = [
   "RijPlanner",
   "Infinite Laundry",
   "Relic Atlas",
+  "SAP CPI MCP Suite",
+  "EMA Alert System",
 ];
 
 const prepareProjects = (projects: PortfolioProject[]) => {

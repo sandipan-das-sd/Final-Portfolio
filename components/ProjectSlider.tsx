@@ -21,6 +21,8 @@ const projectProfile = (project: PortfolioProject) => {
     relicatlas: { industry: "HeritageTech", platform: "web" },
     billbnk: { industry: "FinTech", platform: "mobile" },
     geoattendance: { industry: "WorkforceTech", platform: "mobile" },
+    emaalertsystem: { industry: "FinTech", platform: "web" },
+    sapcpimcpsuite: { industry: "Enterprise", platform: "web" },
     hospitalmanagementsystem: { industry: "HealthTech", platform: "web" },
     aaranya: { industry: "Hospitality", platform: "web" },
     realtimechat: { industry: "Communication", platform: "web" },

@@ -1,0 +1,16 @@
+[Unit]
+Description=SAP CPI iFlow builder MCP server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cpi-iflow-mcp
+EnvironmentFile=/opt/cpi-iflow-mcp/.env
+ExecStart=/usr/bin/node /opt/cpi-iflow-mcp/src/index.js
+Restart=always
+RestartSec=5
+User=www-data
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -175,27 +175,63 @@ const insights: Record<string, ProjectInsight> = {
   },
   "EMA Alert System": {
     audience:
-      "Traders monitoring price action around the 20-period exponential moving average.",
+      "Traders who need a controlled, observable way to monitor broker data and test rules before any live execution.",
     challenge:
-      "Continuous chart monitoring is time-consuming, and basic crossover alerts can generate noisy signals.",
+      "Continuous chart monitoring is time-consuming, broker contracts change, and automated execution is unsafe without explicit limits, authentication and emergency controls.",
     solution:
-      "An automated watcher evaluates EMA 20 breakouts and applies signal rules before delivering timely alerts.",
+      "An independent Node.js service evaluates 30-minute candles using EMA-50, intraday VWAP and a 60% candle-body rule, then exposes protected REST and MCP controls for monitoring, watchlist management and paper execution.",
     businessValue:
-      "Reduces manual monitoring and helps users respond consistently to predefined market conditions.",
+      "Turns a documented trading rule into a repeatable, auditable workflow while keeping real-order submission behind two deliberate safety locks.",
     features: [
-      "EMA 20 monitoring",
-      "Breakout detection",
-      "Automated alerts",
-      "False-signal filters",
+      "Zerodha Kite and Sharekhan broker integrations",
+      "EMA-50, VWAP and candle-strength evaluation",
+      "MCP start, stop, status and check-now controls",
+      "Dynamic derivative watchlist with exact-match selection",
+      "Paper trades, daily guards and event logging",
+      "Sarvam outbound voice alerts",
     ],
     benefits: [
-      "Saves monitoring time",
-      "Encourages rule-based decisions",
-      "Delivers timely signals",
+      "Runs independently from the AI client",
+      "Makes strategy state visible through REST and MCP",
+      "Prevents accidental live orders by default",
+      "Avoids guessing when instrument searches are ambiguous",
     ],
     tradeoffs: [
-      "Indicators cannot guarantee outcomes",
-      "Market-data quality and latency affect signals",
+      "Live trading remains disabled until protective exits and reconciliation are complete",
+      "Kite authentication must be renewed each trading day",
+      "Current polling is not a WebSocket-built live candle",
+      "No realised daily-loss guard or WhatsApp delivery yet",
+    ],
+  },
+  "SAP CPI MCP Suite": {
+    audience:
+      "SAP integration developers and support teams working with Cloud Integration packages, iFlows and message-processing failures.",
+    challenge:
+      "CPI diagnostics and iFlow delivery require several authenticated APIs, precise SAP-export-compatible artifacts and repetitive work across design, deployment, testing and monitoring.",
+    solution:
+      "Two MCP services connect AI agents to SAP Cloud Integration: one reads failed message logs, while the iFlow Builder converts a structured specification into a complete SAP-compatible project and manages its lifecycle through CPI APIs.",
+    businessValue:
+      "Reduces investigation and setup time, makes CPI operations accessible through natural language and preserves the option to continue editing generated flows in SAP's visual designer.",
+    features: [
+      "Natural-language CPI failure investigation",
+      "Complete manifest, BPMN .iflw and Groovy generation",
+      "Package creation, artifact upload and deployment polling",
+      "HTTPS, SOAP, ProcessDirect and HTTP adapter support",
+      "Preview, download, patch, redeploy and endpoint discovery",
+      "Test messages and message-processing log inspection",
+      "Mock-tenant end-to-end test suite",
+    ],
+    benefits: [
+      "Automates both CPI monitoring and iFlow delivery",
+      "Produces projects that remain editable in Integration Suite",
+      "Keeps credentials in service keys and security material",
+      "Reports SAP deployment errors back to the agent",
+    ],
+    tradeoffs: [
+      "SAP roles and service-key scopes must be configured precisely",
+      "Two service keys are required because runtime invocation and monitoring have different permissions",
+      "Unsupported CPI components need an exported-flow learning and patch workflow",
+      "Connector URLs and credentials must remain private",
     ],
   },
   "Relic Atlas": {
