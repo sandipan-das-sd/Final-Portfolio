@@ -273,6 +273,32 @@ const insights: Record<string, ProjectInsight> = {
       "Offline and low-bandwidth support affect reach",
     ],
   },
+  RijPlanner: {
+    audience:
+      "Driving-school owners, office teams, instructors and learner drivers in the Netherlands.",
+    challenge:
+      "Lesson schedules, student progress, instructor availability, reminders, invoices and payments become difficult to coordinate across disconnected tools.",
+    solution:
+      "A role-based SaaS platform brings the driving school dashboard, instructor workflow and student experience together around shared operational data.",
+    businessValue:
+      "Reduces administration, improves schedule visibility and creates a scalable digital service for driving schools and their students.",
+    features: [
+      "Lesson and instructor scheduling",
+      "Student records and progress",
+      "Automated reminders",
+      "Invoices and online payments",
+      "Student and instructor app experiences",
+    ],
+    benefits: [
+      "Less repetitive administration",
+      "Clearer coordination across roles",
+      "A smoother experience for learner drivers",
+    ],
+    tradeoffs: [
+      "Student and instructor apps are still in development",
+      "Payment and accounting integrations require careful operational testing",
+    ],
+  },
   "Infinite Laundry": {
     audience:
       "Commercial customers comparing and booking professional laundry services.",
