@@ -9,6 +9,109 @@
   --line: rgba(16, 22, 19, 0.15);
 }
 
+/* Review section: social proof layout without presenting placeholder copy as verified testimonials. */
+.reviews {
+  background:
+    radial-gradient(
+      circle at 8% 85%,
+      rgba(190, 255, 29, 0.13),
+      transparent 22%
+    ),
+    #f4f6ef;
+}
+.reviews-heading {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 8vw, 8rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+.reviews-heading h2 {
+  margin: 1.2rem 0 0;
+  font: 500 clamp(2.6rem, 5vw, 5.1rem)/0.98 "Manrope";
+  letter-spacing: -0.06em;
+}
+.reviews-heading > p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.reviews-grid article {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.reviews-grid article:hover {
+  transform: translateY(-6px);
+  border-color: #b7d75f;
+  box-shadow: 0 20px 38px rgba(9, 20, 14, 0.09);
+}
+.review-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.review-topline > svg {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--acid);
+}
+.review-topline span {
+  display: flex;
+  gap: 0.18rem;
+  color: #c28b21;
+}
+.review-topline span svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.reviews-grid blockquote {
+  flex: 1;
+  margin: 2rem 0;
+  font: 500 clamp(1.15rem, 1.8vw, 1.45rem)/1.35 "Manrope";
+  letter-spacing: -0.025em;
+}
+.reviews-grid footer {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.reviews-grid footer b {
+  font: 600 0.8rem "Manrope";
+}
+.reviews-grid footer span {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+@media (max-width: 800px) {
+  .reviews-heading {
+    grid-template-columns: 1fr;
+  }
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  .reviews-grid article {
+    min-height: 250px;
+  }
+}
+
 /* Study notes library */
 .study-notes-page {
   min-height: 100vh;

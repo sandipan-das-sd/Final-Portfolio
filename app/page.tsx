@@ -44,6 +44,8 @@ import {
   Gauge,
   PlugZap,
   BarChart3,
+  Quote,
+  Star,
 } from "lucide-react";
 import { FaAws, FaCss3Alt, FaHtml5, FaJava } from "react-icons/fa";
 import {
@@ -1413,6 +1415,62 @@ export default async function Home() {
               </span>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="reviews section" id="reviews">
+        <div className="reviews-heading">
+          <div>
+            <p className="section-label">10 / Client perspective</p>
+            <h2>
+              Good work should feel
+              <br /> clear to the people using it.
+            </h2>
+          </div>
+          <p>
+            These are illustrative review examples showing the kind of feedback
+            I aim to earn through reliable delivery, thoughtful communication
+            and maintainable software. Verified client testimonials will be
+            added as they are approved for publication.
+          </p>
+        </div>
+        <div className="reviews-grid">
+          {[
+            {
+              quote:
+                "The biggest difference was the clarity. We always knew what was being built, why it mattered and what would happen next.",
+              name: "Project stakeholder",
+              context: "Illustrative feedback · Full-stack product",
+            },
+            {
+              quote:
+                "The system connected the workflow end to end instead of leaving us with another isolated dashboard or prototype.",
+              name: "Operations lead",
+              context: "Illustrative feedback · Business automation",
+            },
+            {
+              quote:
+                "Thoughtful about edge cases, deployment and the details users notice. The result felt dependable, not just visually complete.",
+              name: "Product collaborator",
+              context: "Illustrative feedback · Web and mobile experience",
+            },
+          ].map(({ quote, name, context }) => (
+            <article key={name + context}>
+              <div className="review-topline">
+                <Quote />
+                <span>
+                  {[1, 2, 3, 4, 5].map((item) => (
+                    <Star key={item} />
+                  ))}
+                </span>
+              </div>
+              <blockquote>“{quote}”</blockquote>
+              <footer>
+                <b>{name}</b>
+                <span>{context}</span>
+              </footer>
+            </article>
+          ))}
         </div>
       </section>
 
