@@ -1055,7 +1055,7 @@ export default async function Home() {
                 <ServerCog />
               </span>
               <div>
-                <p>Zaprix Infogedia</p>
+                <p>Saprix Infomedia · Remote · Mumbai, Maharashtra, India</p>
                 <h3>Full-Stack Developer</h3>
               </div>
             </div>
@@ -1072,10 +1072,8 @@ export default async function Home() {
             </div>
             <div className="experience-body">
               <p>
-                Building full-stack business software, including CRM-style
-                management systems, with a focus on useful workflows, dependable
-                APIs and polished user experiences. Project details are kept
-                confidential.
+                Working as a full-stack developer, contributing across the
+                development lifecycle to build reliable, user-friendly software.
               </p>
               <div className="experience-points">
                 <span>
