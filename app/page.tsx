@@ -1019,16 +1019,15 @@ export default async function Home() {
                 Real ownership.
               </h2>
               <p>
-                Professional and independent delivery experience built around
-                practical products, clear communication and reliable execution.
+                Full-time product development and independent delivery across
+                practical software, with clear communication and reliable execution.
               </p>
             </div>
             <div className="experience-stat">
-              <b>2.5+</b>
+              <b>3+</b>
               <span>Years building software</span>
               <small>
-                Freelance projects and internship experience — not full-time
-                employment
+                Full-stack development across professional and independent work
               </small>
             </div>
           </div>
@@ -1037,7 +1036,7 @@ export default async function Home() {
           <span>
             <i /> Open to work
           </span>
-          <p>Full-time remote roles &amp; freelance projects</p>
+          <p>Open to select freelance projects</p>
           <ArrowUpRight aria-hidden="true" />
         </div>
         <div className="experience-list">
@@ -1046,9 +1045,9 @@ export default async function Home() {
             data-role="01"
           >
             <div className="experience-card-top">
-              <span className="experience-date">Jan 2026 — Jun 2026</span>
+              <span className="experience-date">2026 — Present</span>
               <span className="experience-status">
-                <i /> Internship
+                <i /> Current role
               </span>
             </div>
             <div className="experience-title">
@@ -1056,42 +1055,43 @@ export default async function Home() {
                 <ServerCog />
               </span>
               <div>
-                <p>StudyBloom 24 LLP · Remote</p>
-                <h3>Backend Developer Intern</h3>
+                <p>Zaprix Infogedia</p>
+                <h3>Full-Stack Developer</h3>
               </div>
             </div>
             <div
               className="experience-platforms"
               aria-label="Technologies used"
             >
+              <span>React</span>
+              <span>Next.js</span>
               <span>Node.js</span>
-              <span>Express.js</span>
-              <span>MongoDB</span>
-              <span>AWS</span>
-              <span>Nginx</span>
-              <span>PM2</span>
+              <span>REST APIs</span>
+              <span>Databases</span>
+              <span>Cloud deployment</span>
             </div>
             <div className="experience-body">
               <p>
-                Developed and maintained backend services for Gyanoda, an
-                educational platform for WBJEE and NEET preparation, supporting
-                reliable experiences across its web and mobile applications.
+                Building full-stack business software, including CRM-style
+                management systems, with a focus on useful workflows, dependable
+                APIs and polished user experiences. Project details are kept
+                confidential.
               </p>
               <div className="experience-points">
                 <span>
-                  <Check /> Built REST APIs with Node.js and Express.js
+                  <Check /> Develop responsive interfaces and reusable components
                 </span>
                 <span>
-                  <Check /> Implemented authentication and authorization
+                  <Check /> Build backend services and REST API integrations
                 </span>
                 <span>
-                  <Check /> Managed application data in MongoDB
+                  <Check /> Work with data models, access controls and business workflows
                 </span>
                 <span>
-                  <Check /> Integrated APIs and resolved technical issues
+                  <Check /> Collaborate across the full product development lifecycle
                 </span>
                 <span>
-                  <Check /> Supported AWS deployment with Nginx and PM2
+                  <Check /> Improve reliability, usability and maintainability
                 </span>
               </div>
             </div>
@@ -1114,7 +1114,7 @@ export default async function Home() {
             data-role="02"
           >
             <div className="experience-card-top">
-              <span className="experience-date">Jan 2024 — Jul 2026</span>
+              <span className="experience-date">Jan 2024 — Present</span>
               <span className="experience-status">
                 <i /> Freelance experience
               </span>
