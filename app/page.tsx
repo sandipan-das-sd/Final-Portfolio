@@ -1036,7 +1036,10 @@ export default async function Home() {
           <span>
             <i /> Open to work
           </span>
-          <p>Open to select freelance projects</p>
+          <p>
+            Open to full-time roles, contract-based engagements and freelance
+            opportunities
+          </p>
           <ArrowUpRight aria-hidden="true" />
         </div>
         <div className="experience-list">
@@ -1045,9 +1048,9 @@ export default async function Home() {
             data-role="01"
           >
             <div className="experience-card-top">
-              <span className="experience-date">2026 — Present</span>
+              <span className="experience-date">Aug 2026 — Dec 2026</span>
               <span className="experience-status">
-                <i /> Current role
+                <i /> Contract concluded
               </span>
             </div>
             <div className="experience-title">
@@ -1072,8 +1075,12 @@ export default async function Home() {
             </div>
             <div className="experience-body">
               <p>
-                Working as a full-stack developer, contributing across the
-                development lifecycle to build reliable, user-friendly software.
+                Worked as a full-stack developer from 1 August 2026 to 31
+                December 2026, contributing across the development lifecycle
+                to build reliable, user-friendly software. (The engagement
+                concluded ahead of schedule following the client&apos;s
+                project closure and resulting budget constraints, unrelated
+                to performance.)
               </p>
               <div className="experience-points">
                 <span>
