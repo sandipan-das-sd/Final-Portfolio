@@ -1048,7 +1048,7 @@ export default async function Home() {
             data-role="01"
           >
             <div className="experience-card-top">
-              <span className="experience-date">Aug 2026 — Dec 2026</span>
+              <span className="experience-date">Dec 1 — Dec 21, 2026</span>
               <span className="experience-status">
                 <i /> Contract concluded
               </span>
@@ -1075,7 +1075,7 @@ export default async function Home() {
             </div>
             <div className="experience-body">
               <p>
-                Worked as a full-stack developer from 1 August 2026 to 31
+                Worked as a full-stack developer from 1 December 2026 to 21
                 December 2026, contributing across the development lifecycle
                 to build reliable, user-friendly software. (The engagement
                 concluded ahead of schedule following the client&apos;s
