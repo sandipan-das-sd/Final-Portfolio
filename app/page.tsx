@@ -9,6 +9,7 @@ import { ProcessCarousel } from "@/components/ProcessCarousel";
 import { MotionLayer } from "@/components/MotionLayer";
 import { getResumeUrl, listProjects } from "@/lib/portfolio";
 import { automationPages, industryPages } from "@/lib/solutions";
+import { rolePages } from "@/lib/roles";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -172,6 +173,34 @@ const industries = [
     icon: School,
     name: "Education",
     detail: "Learning, assessment and administration",
+  },
+];
+
+const hireRoles = [
+  {
+    icon: Code2,
+    title: "Full-Stack Developer",
+    text: "React, Next.js, Node.js and Spring Boot APIs for complete products.",
+  },
+  {
+    icon: Database,
+    title: "MERN Stack Developer",
+    text: "React, Node.js, Express and MongoDB with real-time features.",
+  },
+  {
+    icon: Smartphone,
+    title: "React Native Developer",
+    text: "Cross-platform mobile apps with payments, notifications and APIs.",
+  },
+  {
+    icon: Workflow,
+    title: "SAP ABAP Developer",
+    text: "Reports, Data Dictionary objects, CRUD programs and CPI/MII support.",
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Freelance Software Developer",
+    text: "Web, mobile and backend projects from requirements to deployment.",
   },
 ];
 
@@ -363,8 +392,11 @@ export default async function Home() {
             SAP applications—I turn complex requirements into useful software.
           </p>
           <div className="hero-actions">
-            <a className="button lime" href="#work">
-              Explore my work <ArrowDown size={17} />
+            <Link className="button lime" href="/hire">
+              Hire Me <ArrowUpRight size={17} />
+            </Link>
+            <a className="under-link" href="#work">
+              Explore my work <ArrowDown size={16} />
             </a>
             <a className="under-link" href="mailto:dsandipan3002@gmail.com">
               dsandipan3002@gmail.com <ArrowUpRight size={16} />
@@ -399,8 +431,16 @@ export default async function Home() {
             I&apos;m a computer science graduate with hands-on freelance and
             independent project experience across full-stack engineering,
             scalable backend systems and SAP ABAP. I enjoy owning a product from
-            its data model and API to the final interface people use.
+            its data model and API to the final interface people use, and I
+            pick up new tools, frameworks and domains fast.
           </p>
+          <p>
+            <b>Currently open to work</b> — full-time, contract-based and
+            freelance roles.
+          </p>
+          <Link className="under-link" href="/hire">
+            See the roles I&apos;m best suited for <ArrowUpRight size={14} />
+          </Link>
           <div className="socials">
             <a
               href="https://github.com/sandipan-das-sd"
@@ -444,7 +484,7 @@ export default async function Home() {
             <i />
             <span>
               <b>Open to work</b>
-              <small>Remote &amp; hybrid opportunities</small>
+              <small>Full-time · Contract · Freelance — remote &amp; hybrid</small>
             </span>
           </figcaption>
         </figure>
@@ -1162,6 +1202,36 @@ export default async function Home() {
               </div>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section className="automation section" id="hire-me">
+        <div className="section-head">
+          <div>
+            <p className="section-label">Open to roles</p>
+            <h2>
+              Ready to join your team
+              <br />
+              or your next project.
+            </h2>
+          </div>
+          <p>
+            Full-time, contract-based or freelance — I adapt fast to new
+            stacks, teams and requirements, and ramp up on live projects
+            within days.
+          </p>
+        </div>
+        <div className="automation-grid">
+          {hireRoles.map((role, index) => (
+            <Link href={`/hire/${rolePages[index].slug}`} key={role.title}>
+              <role.icon />
+              <h3>{role.title}</h3>
+              <p>{role.text}</p>
+              <span>
+                Explore <ArrowUpRight />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 

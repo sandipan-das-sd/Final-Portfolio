@@ -3,6 +3,7 @@ import { servicePages } from "@/lib/services";
 import { defaultProjects, defaultStudyNotes } from "@/lib/portfolio";
 import { projectSlug } from "@/lib/projectCaseStudies";
 import { automationPages, industryPages } from "@/lib/solutions";
+import { rolePages } from "@/lib/roles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -30,11 +31,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...["automation", "industries"].map((path) => ({
+    ...["automation", "industries", "hire"].map((path) => ({
       url: `https://www.sandipandas.website/${path}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    })),
+    ...rolePages.map((item) => ({
+      url: `https://www.sandipandas.website/hire/${item.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
     })),
     ...automationPages.map((item) => ({
       url: `https://www.sandipandas.website/automation/${item.slug}`,

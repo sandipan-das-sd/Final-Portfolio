@@ -9,6 +9,7 @@ const links = [
   ["Work", "/#work"],
   ["Skills", "/#skills"],
   ["Experience", "/#experience"],
+  ["Hire Me", "/hire"],
   ["Automation", "/automation"],
   ["Industries", "/industries"],
   ["Services", "/services"],

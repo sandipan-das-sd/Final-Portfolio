@@ -25,6 +25,12 @@ export const metadata: Metadata = {
     "React Native Developer",
     "Software Developer West Bengal",
     "Sandipan Das portfolio",
+    "Hire Full Stack Developer",
+    "Hire React Native Developer",
+    "Hire SAP ABAP Developer",
+    "Freelance Software Developer",
+    "Full Stack Developer for hire",
+    "Sandipan Das open to work",
   ],
   category: "technology",
   verification: {

@@ -21,10 +21,17 @@ export function SolutionDetail({
   related,
 }: {
   item: SolutionPage;
-  section: "automation" | "industries";
+  section: "automation" | "industries" | "hire";
   related: SolutionPage[];
 }) {
-  const sectionName = section === "automation" ? "Automation" : "Industries";
+  const hire = section === "hire";
+  const sectionName =
+    section === "automation"
+      ? "Automation"
+      : section === "industries"
+        ? "Industries"
+        : "Roles";
+  const backLabel = hire ? "All roles" : `All ${sectionName.toLowerCase()}`;
   return (
     <main className="solution-shell">
       <Header />
@@ -37,7 +44,7 @@ export function SolutionDetail({
             <Sparkles />
           </div>
           <Link href={`/${section}`}>
-            <ArrowLeft /> All {sectionName.toLowerCase()}
+            <ArrowLeft /> {backLabel}
           </Link>
           <p className="eyebrow">
             <i /> {item.eyebrow}
@@ -46,7 +53,7 @@ export function SolutionDetail({
           <p>{item.intro}</p>
           <div>
             <Link className="button lime" href="/#contact">
-              Book a free consultation <ArrowUpRight />
+              {hire ? "Hire me" : "Book a free consultation"} <ArrowUpRight />
             </Link>
             <a className="under-link" href="mailto:dsandipan3002@gmail.com">
               Email directly <ArrowUpRight />
@@ -93,8 +100,14 @@ export function SolutionDetail({
         </section>
         <section className="solution-capabilities">
           <div>
-            <p className="section-label">What we can build</p>
-            <h2>Technology shaped around the workflow.</h2>
+            <p className="section-label">
+              {hire ? "What I bring to the role" : "What we can build"}
+            </p>
+            <h2>
+              {hire
+                ? "Skills matched to the role."
+                : "Technology shaped around the workflow."}
+            </h2>
             <p>{item.description}</p>
           </div>
           <div className="capability-cards">
@@ -109,11 +122,18 @@ export function SolutionDetail({
         </section>
         <section className="solution-process">
           <div>
-            <p className="section-label">A clear delivery path</p>
-            <h2>From discovery to a working system.</h2>
+            <p className="section-label">
+              {hire ? "How we'd start working together" : "A clear delivery path"}
+            </p>
+            <h2>
+              {hire
+                ? "From first contact to day one."
+                : "From discovery to a working system."}
+            </h2>
             <p>
-              Follow each stage as the plan moves from understanding the problem
-              to a supported release.
+              {hire
+                ? "Follow each stage as the conversation moves from a quick intro to you having me on the team."
+                : "Follow each stage as the plan moves from understanding the problem to a supported release."}
             </p>
           </div>
           <ProcessCarousel steps={item.process.map((title) => ({ title }))} />
@@ -169,7 +189,7 @@ export function SolutionDetail({
         <section className="related-solutions">
           <div>
             <p className="section-label">Explore next</p>
-            <h2>Related solutions.</h2>
+            <h2>{hire ? "Related roles." : "Related solutions."}</h2>
           </div>
           <div>
             {related.map((next) => (
@@ -182,11 +202,25 @@ export function SolutionDetail({
           </div>
         </section>
         <section className="solution-cta">
-          <p>Have a workflow that needs attention?</p>
+          <p>
+            {hire
+              ? "Looking for a developer to join your team or project?"
+              : "Have a workflow that needs attention?"}
+          </p>
           <h2>
-            Let&apos;s make it simpler,
-            <br />
-            faster and connected.
+            {hire ? (
+              <>
+                Let&apos;s talk about the role,
+                <br />
+                timeline and next steps.
+              </>
+            ) : (
+              <>
+                Let&apos;s make it simpler,
+                <br />
+                faster and connected.
+              </>
+            )}
           </h2>
           <Link href="/#contact">
             Start a conversation <ArrowUpRight />

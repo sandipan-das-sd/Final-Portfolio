@@ -1304,6 +1304,7 @@ h1 em {
   margin: 2rem 0 0 min(22vw, 240px);
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.5rem;
 }
 .button {
