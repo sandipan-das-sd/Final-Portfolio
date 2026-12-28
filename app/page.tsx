@@ -52,6 +52,7 @@ import { FaAws, FaCss3Alt, FaHtml5, FaJava } from "react-icons/fa";
 import {
   SiDocker,
   SiExpress,
+  SiFiverr,
   SiGit,
   SiJavascript,
   SiMongodb,
@@ -462,6 +463,13 @@ export default async function Home() {
               rel="noreferrer"
             >
               <Code2 size={18} /> LeetCode <ArrowUpRight size={14} />
+            </a>
+            <a
+              href="https://www.fiverr.com/s/50AWaV6plse"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <SiFiverr size={18} /> Fiverr <ArrowUpRight size={14} />
             </a>
           </div>
         </div>
