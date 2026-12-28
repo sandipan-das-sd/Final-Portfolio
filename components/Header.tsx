@@ -1,11 +1,33 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  BriefcaseBusiness,
+  ChevronDown,
+  Code2,
+  Database,
+  Factory,
+  FileText,
+  Layers3,
+  LayoutGrid,
+  Menu,
+  Smartphone,
+  Sparkles,
+  Workflow,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { ComponentType } from "react";
 
-type NavChild = { label: string; href: string; file?: boolean };
+type NavChild = {
+  label: string;
+  href: string;
+  icon: ComponentType<{ size?: number }>;
+  file?: boolean;
+};
 type NavItem = { label: string; href: string; children?: NavChild[] };
 
 const navItems: NavItem[] = [
@@ -13,37 +35,58 @@ const navItems: NavItem[] = [
     label: "Work",
     href: "/#work",
     children: [
-      { label: "Selected Work", href: "/#work" },
-      { label: "Mobile Products", href: "/#mobile-work" },
-      { label: "Skills", href: "/#skills" },
-      { label: "Experience", href: "/#experience" },
+      { label: "Selected Work", href: "/#work", icon: LayoutGrid },
+      { label: "Mobile Products", href: "/#mobile-work", icon: Smartphone },
+      { label: "Skills", href: "/#skills", icon: Code2 },
+      { label: "Experience", href: "/#experience", icon: BriefcaseBusiness },
     ],
   },
   {
     label: "Services",
     href: "/services",
     children: [
-      { label: "All Services", href: "/services" },
-      { label: "Automation & ERP", href: "/automation" },
-      { label: "Industry Solutions", href: "/industries" },
+      { label: "All Services", href: "/services", icon: Layers3 },
+      { label: "Automation & ERP", href: "/automation", icon: Workflow },
+      { label: "Industry Solutions", href: "/industries", icon: Factory },
     ],
   },
   {
     label: "Hire Me",
     href: "/hire",
     children: [
-      { label: "Overview", href: "/hire" },
-      { label: "Full-Stack Developer", href: "/hire/full-stack-developer-for-hire" },
-      { label: "MERN Stack Developer", href: "/hire/mern-stack-developer-for-hire" },
-      { label: "React Native Developer", href: "/hire/react-native-developer-for-hire" },
-      { label: "SAP ABAP Developer", href: "/hire/sap-abap-developer-for-hire" },
-      { label: "Freelance Developer", href: "/hire/freelance-software-developer" },
+      { label: "Overview", href: "/hire", icon: Sparkles },
+      {
+        label: "Full-Stack Developer",
+        href: "/hire/full-stack-developer-for-hire",
+        icon: Code2,
+      },
+      {
+        label: "MERN Stack Developer",
+        href: "/hire/mern-stack-developer-for-hire",
+        icon: Database,
+      },
+      {
+        label: "React Native Developer",
+        href: "/hire/react-native-developer-for-hire",
+        icon: Smartphone,
+      },
+      {
+        label: "SAP ABAP Developer",
+        href: "/hire/sap-abap-developer-for-hire",
+        icon: Workflow,
+      },
+      {
+        label: "Freelance Developer",
+        href: "/hire/freelance-software-developer",
+        icon: BriefcaseBusiness,
+      },
       {
         label: "Project Portfolio (PDF)",
         href: "/documents/Sandipan-Das-Project-Portfolio.pdf",
+        icon: FileText,
         file: true,
       },
-      { label: "Résumé", href: "/#resume" },
+      { label: "Résumé", href: "/#resume", icon: Award },
     ],
   },
   { label: "Study Notes", href: "/study-notes" },
@@ -75,7 +118,7 @@ export function Header() {
   };
   const scheduleClose = () => {
     clearClose();
-    closeTimer.current = setTimeout(() => setOpenMenu(null), 160);
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 200);
   };
   const openNow = (label: string) => {
     clearClose();
@@ -105,12 +148,9 @@ export function Header() {
     isHrefActive(item.href) ||
     (item.children?.some((child) => isHrefActive(child.href)) ?? false);
 
-  const activeItem = navItems.find((item) => item.label === openMenu);
-
   return (
     <header
       className={`nav-wrap${scrolled ? " scrolled" : ""}${open ? " menu-open" : ""}`}
-      onMouseLeave={scheduleClose}
     >
       <Link
         className="brand"
@@ -121,18 +161,63 @@ export function Header() {
       </Link>
       <nav className={open ? "open" : ""} aria-label="Primary navigation">
         {navItems.map((item) => (
-          <Link
-            className={isItemActive(item) ? "active" : ""}
-            href={item.href}
-            onClick={(event) => navigate(event, item.href)}
-            onMouseEnter={() => item.children && openNow(item.label)}
-            onFocus={() => item.children && openNow(item.label)}
-            aria-haspopup={item.children ? "true" : undefined}
-            aria-expanded={item.children ? openMenu === item.label : undefined}
+          <div
+            className={`nav-item${item.children && item.children.length > 5 ? " nav-item-wide" : ""}`}
             key={item.href}
+            onMouseEnter={() => item.children && openNow(item.label)}
+            onMouseLeave={() => item.children && scheduleClose()}
           >
-            {item.label}
-          </Link>
+            <Link
+              className={`nav-link${isItemActive(item) ? " active" : ""}`}
+              href={item.href}
+              onClick={(event) => navigate(event, item.href)}
+              onFocus={() => item.children && openNow(item.label)}
+              aria-haspopup={item.children ? "true" : undefined}
+              aria-expanded={item.children ? openMenu === item.label : undefined}
+            >
+              {item.label}
+              {item.children && <ChevronDown size={13} className="nav-chevron" />}
+            </Link>
+            {item.children && (
+              <div
+                className={`nav-dropdown${openMenu === item.label ? " open" : ""}`}
+              >
+                <div className="nav-dropdown-card">
+                  {item.children.map((child) => {
+                    const Icon = child.icon;
+                    return child.file ? (
+                      <a
+                        key={child.href}
+                        href={child.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => {
+                          setOpen(false);
+                          setOpenMenu(null);
+                        }}
+                      >
+                        <span className="nav-dropdown-icon">
+                          <Icon size={15} />
+                        </span>
+                        {child.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        onClick={(event) => navigate(event, child.href)}
+                      >
+                        <span className="nav-dropdown-icon">
+                          <Icon size={15} />
+                        </span>
+                        {child.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
         ))}
         <Link
           className="nav-cta"
@@ -142,43 +227,6 @@ export function Header() {
           Free consultation <ArrowUpRight size={15} />
         </Link>
       </nav>
-      <div
-        className={`mega-menu${activeItem?.children ? " open" : ""}`}
-        onMouseEnter={clearClose}
-        onMouseLeave={scheduleClose}
-      >
-        {activeItem?.children && (
-          <div className="mega-menu-inner">
-            <p className="mega-menu-label">{activeItem.label}</p>
-            <div className="mega-menu-grid">
-              {activeItem.children.map((child) =>
-                child.file ? (
-                  <a
-                    key={child.href}
-                    href={child.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => {
-                      setOpen(false);
-                      setOpenMenu(null);
-                    }}
-                  >
-                    {child.label} <ArrowUpRight size={14} />
-                  </a>
-                ) : (
-                  <Link
-                    key={child.href}
-                    href={child.href}
-                    onClick={(event) => navigate(event, child.href)}
-                  >
-                    {child.label} <ArrowUpRight size={14} />
-                  </Link>
-                ),
-              )}
-            </div>
-          </div>
-        )}
-      </div>
       <button
         className="mobile-menu"
         onClick={() => setOpen((value) => !value)}

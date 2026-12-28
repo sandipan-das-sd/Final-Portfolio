@@ -10693,87 +10693,160 @@ main {
   }
 }
 
-/* Desktop mega-menu dropdown for grouped nav items */
-.mega-menu {
-  position: fixed;
-  top: 82px;
-  left: 0;
-  right: 0;
-  z-index: 15;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background: rgba(13, 21, 17, 0.97);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
-  transition:
-    max-height 0.22s ease,
-    opacity 0.18s ease;
+/* Desktop header: per-item anchored dropdowns, replacing the flat nav-link list */
+.nav-wrap nav {
+  gap: 0.4rem;
 }
-.nav-wrap.scrolled .mega-menu {
-  top: 68px;
-}
-.mega-menu.open {
-  max-height: 420px;
-  opacity: 1;
-  pointer-events: auto;
-}
-.mega-menu-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem clamp(1.25rem, 6vw, 7rem) 2.4rem;
-}
-.mega-menu-label {
-  text-transform: uppercase;
-  letter-spacing: 0.17em;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.45);
-  margin: 0 0 1.2rem;
-}
-.mega-menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.6rem 1.5rem;
-}
-.mega-menu-grid a {
+.nav-item {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.85rem 1rem;
-  border-radius: 12px;
-  color: rgba(255, 255, 255, 0.78);
-  font: 500 0.92rem "Manrope";
-  border: 1px solid transparent;
-  transition:
-    background 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease;
 }
-.mega-menu-grid a svg {
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  position: relative;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  color: #fff;
+  opacity: 0.72;
+  font-size: 0.82rem;
+  transition:
+    opacity 0.2s ease,
+    background 0.2s ease;
+}
+.nav-item:hover .nav-link,
+.nav-link:hover,
+.nav-link.active {
+  opacity: 1;
+}
+.nav-link.active {
+  color: var(--acid);
+}
+.nav-link:after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: calc(100% - 0.7rem);
+  bottom: 0.1rem;
+  height: 1px;
+  background: var(--acid);
+  transition: right 0.25s ease;
+}
+.nav-item:hover .nav-link:after,
+.nav-link.active:after {
+  right: 0.7rem;
+}
+.nav-chevron {
+  opacity: 0.6;
+  transition: transform 0.2s ease;
+}
+.nav-item:hover .nav-chevron,
+.nav-link[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  z-index: 40;
   opacity: 0;
-  transform: translate(-4px, 4px);
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0s linear 0.18s;
+}
+.nav-dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
   transition:
     opacity 0.18s ease,
     transform 0.18s ease;
-  flex: none;
-  color: var(--acid);
 }
-.mega-menu-grid a:hover {
-  background: rgba(201, 255, 54, 0.08);
-  border-color: rgba(201, 255, 54, 0.3);
+.nav-dropdown-card {
+  min-width: 240px;
+  display: grid;
+  gap: 2px;
+  padding: 0.55rem;
+  border-radius: 16px;
+  background: rgba(10, 16, 13, 0.98);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+.nav-item-wide .nav-dropdown-card {
+  min-width: 460px;
+  grid-template-columns: repeat(2, 1fr);
+}
+.nav-dropdown-card a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.65rem;
+  border-radius: 11px;
+  color: rgba(255, 255, 255, 0.76);
+  font: 500 0.82rem "Manrope";
+  white-space: nowrap;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+.nav-dropdown-card a:hover {
+  background: rgba(201, 255, 54, 0.1);
   color: #fff;
 }
-.mega-menu-grid a:hover svg {
-  opacity: 1;
-  transform: none;
+.nav-dropdown-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--acid);
+  flex: none;
+}
+.nav-dropdown-card a:hover .nav-dropdown-icon {
+  background: rgba(201, 255, 54, 0.18);
 }
 @media (max-width: 850px) {
-  .mega-menu {
-    display: none;
+  .nav-wrap nav > .nav-item {
+    display: flex !important;
+    width: 100%;
+  }
+  .nav-wrap nav > .nav-item > .nav-link,
+  .nav-wrap nav > .nav-item > .nav-link:not(.nav-cta) {
+    display: flex !important;
+    width: 100%;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 56px !important;
+    padding: 12px 14px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 15px !important;
+    background: rgba(255, 255, 255, 0.035) !important;
+    font: 500 clamp(1.18rem, 5vw, 1.55rem) "Manrope" !important;
+    letter-spacing: -0.025em !important;
+    color: #fff !important;
+    opacity: 1 !important;
+  }
+  .nav-wrap nav > .nav-item > .nav-link.active {
+    border-color: rgba(201, 255, 54, 0.38) !important;
+    background: rgba(201, 255, 54, 0.09) !important;
+    color: var(--acid) !important;
+  }
+  .nav-wrap nav > .nav-item > .nav-link:after {
+    display: none !important;
+  }
+  .nav-chevron,
+  .nav-dropdown {
+    display: none !important;
   }
 }
