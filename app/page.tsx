@@ -602,6 +602,22 @@ export default async function Home() {
             Products I&apos;ve built across AI, healthcare, community, fintech,
             enterprise, communication and travel.
           </p>
+          <div className="resume-actions">
+            <a
+              href="/documents/Sandipan-Das-Project-Portfolio.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View project portfolio (PDF) <ArrowUpRight />
+            </a>
+            <a
+              className="resume-download-button"
+              href="/documents/Sandipan-Das-Project-Portfolio.pdf"
+              download
+            >
+              <Download /> Download PDF
+            </a>
+          </div>
         </div>
         <ProjectSlider projects={projects} />
       </section>
@@ -1498,6 +1514,35 @@ export default async function Home() {
               </span>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="fiverr-promo section" id="fiverr">
+        <div className="fiverr-promo-icon" aria-hidden="true">
+          <SiFiverr />
+        </div>
+        <div className="fiverr-promo-copy">
+          <p className="eyebrow">
+            <i /> Also booking through Fiverr
+          </p>
+          <h2>
+            Prefer Fiverr?
+            <br />
+            Order directly through my gig.
+          </h2>
+          <p>
+            Message me, agree the scope and check out through Fiverr&apos;s
+            secure payment and order system — the same hands-on process you
+            get everywhere else on this site.
+          </p>
+          <a
+            className="button lime"
+            href="https://www.fiverr.com/s/50AWaV6plse"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <SiFiverr size={18} /> View my Fiverr gig <ArrowUpRight />
+          </a>
         </div>
       </section>
 
